@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Select from "../Select";
 import { AREAS, AVAILABILITY, DOC_TYPES, LANGUAGES, type Doc, type Role, addApplicant, readFile, useApplicants } from "../store";
 
 // localStorage holds about 5 MB in total, so the demo keeps each upload small.
@@ -117,7 +118,7 @@ export default function Apply() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="label">Full name<input required className="input mt-1" value={form.fullName} onChange={set("fullName")} /></label>
-          <label className="label">Area<select className="input mt-1" value={form.area} onChange={set("area")}>{AREAS.map((a) => <option key={a}>{a}</option>)}</select></label>
+          <div className="label">Area<div className="mt-1 font-normal"><Select label="Area" inlineLabel={false} value={form.area} onChange={(v) => setForm({ ...form, area: v })} options={AREAS.map((x) => ({ value: x, label: x }))} /></div></div>
           <label className="label">Cellphone<input required className="input mt-1" inputMode="tel" pattern="0[0-9]{9}" title="10 digits, starting with 0" placeholder="0712345678" value={form.phone} onChange={set("phone")} /></label>
           <label className="label">Email<input required type="email" className="input mt-1" value={form.email} onChange={set("email")} /></label>
           <label className="label">Years of experience<input required type="number" min={0} max={60} className="input mt-1" value={form.experienceYears} onChange={set("experienceYears")} /></label>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { AREAS, AVAILABILITY, type Applicant, initials, useApplicants } from "../store";
+import Select from "../Select";
 
 export function Avatar({ a, size = "h-14 w-14" }: { a: Applicant; size?: string }) {
   return a.photo ? (
@@ -40,21 +41,15 @@ export default function Find() {
       </section>
 
       <div className="mt-4 space-y-2 sm:card sm:mt-6 sm:grid sm:grid-cols-4 sm:gap-3 sm:space-y-0 sm:p-4">
-        <input className="input" type="search" placeholder="Search name, skill or language" value={q} onChange={(e) => setQ(e.target.value)} />
-        <select className="input" value={role} onChange={(e) => setRole(e.target.value)} aria-label="Type of care">
-          <option value="All">Nannies and caregivers</option>
-          <option value="Nanny">Nannies</option>
-          <option value="Caregiver">Caregivers (elderly care)</option>
-        </select>
+        <input className="input min-h-[3.25rem]" type="search" placeholder="Search name, skill or language" value={q} onChange={(e) => setQ(e.target.value)} />
+        <Select label="Type of care" value={role} onChange={setRole} options={[
+          { value: "All", label: "Nannies and caregivers" },
+          { value: "Nanny", label: "Nannies", hint: "Babies, toddlers and children" },
+          { value: "Caregiver", label: "Caregivers", hint: "Elderly or frail-care at home" },
+        ]} />
         <div className="grid grid-cols-2 gap-2 sm:contents">
-          <select className="input" value={area} onChange={(e) => setArea(e.target.value)} aria-label="Area">
-            <option value="All">All areas</option>
-            {AREAS.map((x) => <option key={x}>{x}</option>)}
-          </select>
-          <select className="input" value={avail} onChange={(e) => setAvail(e.target.value)} aria-label="Availability">
-            <option value="All">Any availability</option>
-            {AVAILABILITY.map((x) => <option key={x}>{x}</option>)}
-          </select>
+          <Select label="Area" value={area} onChange={setArea} options={[{ value: "All", label: "All areas" }, ...AREAS.map((x) => ({ value: x, label: x }))]} />
+          <Select label="Availability" value={avail} onChange={setAvail} options={[{ value: "All", label: "Any" }, ...AVAILABILITY.map((x) => ({ value: x, label: x }))]} />
         </div>
       </div>
 
